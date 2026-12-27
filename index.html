@@ -21,7 +21,7 @@ button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:8px;backgr
 .to{width:60%;margin-right:auto;text-align:center;font-weight:bold}
 .sign{text-align:left}
 footer{text-align:center;font-size:13px;color:#566;padding:14px}
-@media print{header,form,footer,.no{display:none}body{background:#fff}main{padding:0;max-width:none}#paper{border:0;margin:0;padding:0}@page{size:A4;margin:20mm}}
+@media print{header,form,footer,.no{display:none}body{background:#fff}main{padding:0;max-width:none}#paper{border:0;margin:0;padding:0}#paper p{font-size:15pt}@page{size:A4;margin:20mm}}
 </style>
 </head>
 <body>
@@ -42,6 +42,7 @@ footer{text-align:center;font-size:13px;color:#566;padding:14px}
 <label for="city">المدينة</label><input id="city">
 <label for="boss">إلى السيد (الصفة والمؤسسة)</label><input id="boss" placeholder="مدير مؤسسة ...">
 <label for="extra" id="extraLabel"></label><textarea id="extra" rows="3"></textarea>
+<label for="att">المرفقات (كل وثيقة في سطر، اختياري)</label><textarea id="att" rows="3" placeholder="نسخة من الشهادة"></textarea>
 </form>
 <div id="paper"></div>
 <div class="no">
@@ -73,6 +74,8 @@ add("سيدي،");
 add(t[2](v("extra").replace(/\.+$/,"")||"................"));
 add("وفي انتظار ردكم، تقبلوا مني فائق التقدير والاحترام.");
 add("الإمضاء","sign");
+var a=$("att").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+if(a.length)add("المرفقات:\n- "+a.join("\n- "));
 }
 $("f").addEventListener("input",draw);
 $("f").addEventListener("change",draw);
