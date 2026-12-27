@@ -41,7 +41,9 @@ footer{text-align:center;font-size:13px;color:#566;padding:14px}
 <label for="phone">الهاتف</label><input id="phone" type="tel">
 <label for="city">المدينة</label><input id="city">
 <label for="boss">إلى السيد (الصفة والمؤسسة)</label><input id="boss" placeholder="مدير مؤسسة ...">
-<label for="extra" id="extraLabel"></label><textarea id="extra" rows="3"></textarea>
+<div id="leaveBox"><label for="days">عدد الأيام</label><input id="days" type="number" min="1" inputmode="numeric">
+<label for="start">تاريخ بداية العطلة</label><input id="start" type="date"></div>
+<div id="extraBox"><label for="extra" id="extraLabel"></label><textarea id="extra" rows="3"></textarea></div>
 <label for="att">المرفقات (كل وثيقة في سطر، اختياري)</label><textarea id="att" rows="3" placeholder="نسخة من الشهادة"></textarea>
 </form>
 <div id="paper"></div>
@@ -53,7 +55,7 @@ footer{text-align:center;font-size:13px;color:#566;padding:14px}
 <footer>راجع الطلب قبل إيداعه. بعض الإدارات تشترط كتابته بخط اليد. بياناتك لا تُحفظ ولا تُرسل.</footer>
 <script>
 var T={
-leave:["طلب عطلة سنوية","مدة العطلة وتاريخ بدايتها",function(x){return "يشرفني أن أتقدم إلى سيادتكم بطلبي هذا، قصد الاستفادة من عطلتي السنوية، وذلك: "+x+"."}],
+leave:["طلب عطلة سنوية","",function(){return "يشرفني أن أتقدم إلى سيادتكم بطلبي هذا، قصد الاستفادة من عطلتي السنوية لمدة "+duration()+"، ابتداءً من "+startDate()+"."}],
 job:["طلب توظيف","المنصب المطلوب ومؤهلاتك",function(x){return "يشرفني أن أتقدم إلى سيادتكم بطلبي هذا، قصد الحصول على منصب عمل بمؤسستكم.\nالمنصب والمؤهلات: "+x+"."}],
 exam:["طلب المشاركة في مسابقة توظيف","الرتبة والشهادة",function(x){return "يشرفني أن أتقدم إلى سيادتكم بطلبي هذا، قصد المشاركة في مسابقة التوظيف.\nالرتبة والشهادة: "+x+"."}],
 complaint:["شكوى","اشرح المشكلة (مع التاريخ)",function(x){return "يشرفني أن أرفع إلى سيادتكم هذه الشكوى بخصوص ما يلي:\n"+x+".\nلذا ألتمس منكم التدخل لمعالجة الأمر."}],
@@ -62,7 +64,11 @@ resign:["طلب استقالة","التاريخ المطلوب لإنهاء ال
 function $(i){return document.getElementById(i)}
 function v(i){return $(i).value.trim()||"................"}
 function add(t,c){var p=document.createElement("p");p.textContent=t;if(c)p.className=c;$("paper").appendChild(p)}
+function duration(){var n=parseInt($("days").value,10);if(!(n>0))return "................";if(n===1)return "يوم واحد";if(n===2)return "يومين";return n+(n%100>=3&&n%100<=10?" أيام":n%100>=11?" يوماً":" يوم")}
+function startDate(){var d=$("start").value;return d?d.split("-").reverse().join("/"):"................"}
 function draw(){
+var leave=$("type").value==="leave";
+$("leaveBox").hidden=!leave;$("extraBox").hidden=leave;
 var t=T[$("type").value],d=new Date().toLocaleDateString("fr-FR");
 $("extraLabel").textContent=t[1];
 $("paper").textContent="";
@@ -86,6 +92,7 @@ function ok(){b.textContent="تم النسخ ✓";setTimeout(function(){b.textCo
 function no(){b.textContent="تعذر النسخ، حدد النص يدوياً"}
 if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,no);else no();
 };
+var n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());$("start").min=n.toISOString().slice(0,10);
 draw();
 </script>
 </body>
